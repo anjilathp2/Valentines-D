@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saani Will You Be My Valentine? 💕</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 30%, #f48fb1 60%, #ec407a 100%);
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floating hearts background */
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -60px;
+            font-size: 24px;
+            animation: floatUp linear infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(1);
+                opacity: 0.6;
+            }
+
+            50% {
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translateY(-110vh) rotate(360deg) scale(0.3);
+                opacity: 0;
+            }
+        }
+
+        /* Main card */
+        .valentine-card {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 50px 40px;
+            max-width: 520px;
+            width: 90%;
+            text-align: center;
+            box-shadow:
+                0 25px 60px rgba(236, 64, 122, 0.3),
+                0 0 0 1px rgba(255, 255, 255, 0.6) inset,
+                0 0 80px rgba(244, 143, 177, 0.2);
+            animation: cardEntry 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        }
+
+        @keyframes cardEntry {
+            from {
+                transform: scale(0.5) translateY(40px);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Girl emoji / avatar */
+        .girl-avatar {
+            font-size: 80px;
+            margin-bottom: 10px;
+            animation: bounce 2s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        .title {
+            font-family: 'Pacifico', cursive;
+            font-size: 28px;
+            color: #c2185b;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .message {
+            font-size: 20px;
+            font-weight: 600;
+            color: #ad1457;
+            margin: 20px 0 30px;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            line-height: 1.5;
+        }
+
+        .buttons-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            min-height: 70px;
+            position: relative;
+        }
+
+        .btn {
+            padding: 14px 40px;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:active {
+            transform: scale(0.95) !important;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #e91e63, #ec407a);
+            color: white;
+            box-shadow: 0 6px 25px rgba(233, 30, 99, 0.4);
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.08);
+            box-shadow: 0 8px 35px rgba(233, 30, 99, 0.5);
+        }
+
+        .btn-no {
+            background: linear-gradient(135deg, #78909c, #90a4ae);
+            color: white;
+            box-shadow: 0 6px 20px rgba(120, 144, 156, 0.3);
+            z-index: 5;
+        }
+
+        .btn-no:hover {
+            transform: scale(1.05);
+        }
+
+        /* Final screen */
+        .final-screen {
+            display: none;
+            animation: finalPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        }
+
+        .final-screen.show {
+            display: block;
+        }
+
+        @keyframes finalPop {
+            from {
+                transform: scale(0.3);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .final-title {
+            font-family: 'Pacifico', cursive;
+            font-size: 36px;
+            color: #c2185b;
+            margin: 15px 0;
+            line-height: 1.4;
+        }
+
+        .final-subtitle {
+            font-size: 22px;
+            color: #e91e63;
+            font-weight: 600;
+            margin: 10px 0;
+        }
+
+        .final-hearts {
+            font-size: 50px;
+            margin: 15px 0;
+            animation: pulse 1s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        /* Confetti */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+            overflow: hidden;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            top: -20px;
+            width: 12px;
+            height: 12px;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Shake animation */
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            20% {
+                transform: translateX(-8px) rotate(-2deg);
+            }
+
+            40% {
+                transform: translateX(8px) rotate(2deg);
+            }
+
+            60% {
+                transform: translateX(-6px) rotate(-1deg);
+            }
+
+            80% {
+                transform: translateX(6px) rotate(1deg);
+            }
+        }
+
+        .shake {
+            animation: shake 0.5s ease;
+        }
+
+        /* Sad animation */
+        @keyframes sadBounce {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            25% {
+                transform: translateY(-5px) rotate(-5deg);
+            }
+
+            75% {
+                transform: translateY(-3px) rotate(5deg);
+            }
+        }
+
+        .sad {
+            animation: sadBounce 1s ease-in-out infinite;
+        }
+
+        /* Sparkle text */
+        @keyframes sparkle {
+
+            0%,
+            100% {
+                text-shadow: 0 0 10px rgba(233, 30, 99, 0.5);
+            }
+
+            50% {
+                text-shadow: 0 0 25px rgba(233, 30, 99, 0.8), 0 0 40px rgba(244, 143, 177, 0.6);
+            }
+        }
+
+        .no-dodge {
+            position: absolute;
+            transition: none;
+        }
+
+        .hidden-no {
+            opacity: 0;
+            width: 0 !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            overflow: hidden;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Floating hearts background -->
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <!-- Main Card -->
+    <div class="valentine-card" id="card">
+        <!-- Interactive flow -->
+        <div id="flowScreen">
+            <div class="girl-avatar" id="avatar">👩</div>
+            <div class="title" id="title">Saani Will You Be My Valentine?</div>
+            <div class="message" id="message">Pretty please? 🥺💕</div>
+            <div class="buttons-container" id="btnContainer">
+                <button class="btn btn-yes" id="btnYes" onclick="handleYes()">Yes 💕</button>
+                <button class="btn btn-no" id="btnNo" onclick="handleNo()">No 😅</button>
+            </div>
+        </div>
+
+        <!-- Final celebration screen -->
+        <div class="final-screen" id="finalScreen">
+            <div style="font-size:80px;" class="final-hearts">💑</div>
+            <div class="final-title">I Knew It!</div>
+            <div class="final-subtitle">I Love You to the Moon and Back 🌙✨</div>
+            <div class="final-hearts">💕💖💕</div>
+            <div style="font-size:16px; color:#e91e63; margin-top:15px; font-weight:600;">
+                Forever & Always, My Valentine 💘
+            </div>
+        </div>
+    </div>
+
+    <!-- Confetti container -->
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <script>
+        // ===== State Machine =====
+        let state = 0;
+        let noSize = 18;  // font-size of No btn
+        let noPadX = 40;
+        let noPadY = 14;
+        let yesSize = 18;
+        let dodgeActive = false;
+        let dodgeCount = 0;
+
+        const avatar = document.getElementById('avatar');
+        const title = document.getElementById('title');
+        const message = document.getElementById('message');
+        const btnYes = document.getElementById('btnYes');
+        const btnNo = document.getElementById('btnNo');
+        const btnContainer = document.getElementById('btnContainer');
+        const card = document.getElementById('card');
+
+        // State definitions
+        const states = {
+            0: {
+                avatar: '👩',
+                title: 'Saani Will You Be My Valentine?',
+                message: 'Pretty please? 🥺💕'
+            },
+            1: {
+                avatar: '😏',
+                title: 'Huhh...',
+                message: 'Try No first, you never know 😏'
+            },
+            2: {
+                avatar: '😤',
+                title: 'I Dare You!',
+                message: 'Go ahead, click No... I dare you! 😤'
+            },
+            3: {
+                avatar: '😱',
+                title: 'WHAATTTTTTTT?!',
+                message: 'Did you just... click NO?! 😱💔'
+            },
+            4: {
+                avatar: '😈',
+                title: 'Continue with No...',
+                message: 'I dare you! 😈🔥'
+            },
+            5: {
+                avatar: '🥺',
+                title: 'Are You Sure?',
+                message: 'Really...? Think again 🥺'
+            },
+            6: {
+                avatar: '🥺',
+                title: 'Please...',
+                message: 'Please be my Valentine! 🥺💕'
+            },
+            7: {
+                avatar: '😢',
+                title: 'Saaani Plz!',
+                message: 'Saaani plz 😢💔'
+            },
+            8: {
+                avatar: '😭',
+                title: 'Are You Sure?',
+                message: 'I will be so sad... 😭💧'
+            },
+            9: {
+                avatar: '😭',
+                title: "You Can't Catch No!",
+                message: "Hehe, the No button doesn't want to be clicked! 😭✨"
+            },
+            10: {
+                avatar: '😔',
+                title: 'Sorry...',
+                message: 'Sorry for behaving bad... 😔💔'
+            },
+            11: {
+                avatar: '❤️',
+                title: 'You Are My Life',
+                message: 'You mean everything to me ❤️🥺'
+            },
+            12: {
+                avatar: '🥹',
+                title: 'Last Chance...',
+                message: "There's only one option now... 🥹💕"
+            }
+        };
+
+        function updateUI(stateNum) {
+            const s = states[stateNum];
+            avatar.textContent = s.avatar;
+            title.textContent = s.title;
+            message.textContent = s.message;
+
+            // Add shake animation
+            card.classList.add('shake');
+            setTimeout(() => card.classList.remove('shake'), 500);
+        }
+
+        function handleYes() {
+            switch (state) {
+                case 0:
+                    // Clicked Yes first — tell them to try No
+                    state = 1;
+                    updateUI(1);
+                    break;
+                case 1:
+                    // Repeatedly clicking Yes
+                    state = 2;
+                    updateUI(2);
+                    break;
+                case 2:
+                    // Still clicking Yes — stay here
+                    updateUI(2);
+                    card.classList.add('shake');
+                    break;
+                case 3:
+                    // After "Whaattt", clicked Yes — dare to continue with No
+                    state = 4;
+                    updateUI(4);
+                    break;
+                case 4:
+                    // Keep clicking Yes at dare stage
+                    updateUI(4);
+                    break;
+                case 5:
+                    // Said "are you sure" but clicked Yes — back to dare
+                    state = 4;
+                    updateUI(4);
+                    break;
+                case 6:
+                case 7:
+                case 8:
+                case 9:
+                case 10:
+                case 11:
+                case 12:
+                    // Any Yes from state 6 onward → FINAL!
+                    showFinal();
+                    break;
+                default:
+                    showFinal();
+            }
+        }
+
+        function handleNo() {
+            switch (state) {
+                case 0:
+                    // Skipped to No immediately (unexpected but handle)
+                    state = 3;
+                    updateUI(3);
+                    break;
+                case 1:
+                    state = 3;
+                    updateUI(3);
+                    break;
+                case 2:
+                    // Finally clicked No!
+                    state = 3;
+                    updateUI(3);
+                    break;
+                case 3:
+                    // Clicked No after "whaattt"
+                    state = 5;
+                    updateUI(5);
+                    break;
+                case 4:
+                    // Clicked No after dare
+                    state = 5;
+                    updateUI(5);
+                    break;
+                case 5:
+                    // Clicked No on "are you sure"
+                    state = 6;
+                    updateUI(6);
+                    break;
+                case 6:
+                    // Clicked No on "please be my valentine"
+                    state = 7;
+                    updateUI(7);
+                    shrinkNo(0.85);
+                    break;
+                case 7:
+                    // Clicked No on "Saaani plz"
+                    state = 8;
+                    updateUI(8);
+                    shrinkNo(0.65);
+                    break;
+                case 8:
+                    // Start dodge mode!
+                    state = 9;
+                    updateUI(9);
+                    startDodging();
+                    break;
+                case 9:
+                    // Managed to click during dodge (unlikely but handle)
+                    dodgeCount++;
+                    if (dodgeCount >= 2) {
+                        state = 10;
+                        stopDodging();
+                        updateUI(10);
+                        shrinkNo(0.5);
+                    }
+                    break;
+                case 10:
+                    state = 11;
+                    updateUI(11);
+                    shrinkNo(0.3);
+                    break;
+                case 11:
+                    // Hide No under Yes
+                    state = 12;
+                    updateUI(12);
+                    hideNoUnderYes();
+                    break;
+                case 12:
+                    // No is hidden, shouldn't be clickable
+                    break;
+            }
+        }
+
+        function shrinkNo(factor) {
+            noSize = Math.max(10, 18 * factor);
+            noPadX = Math.max(10, 40 * factor);
+            noPadY = Math.max(6, 14 * factor);
+            btnNo.style.fontSize = noSize + 'px';
+            btnNo.style.padding = `${noPadY}px ${noPadX}px`;
+
+            // Grow Yes
+            yesSize = Math.min(28, yesSize + 2);
+            btnYes.style.fontSize = yesSize + 'px';
+            btnYes.style.padding = `${14 + (yesSize - 18) * 0.5}px ${40 + (yesSize - 18) * 2}px`;
+        }
+
+        // ===== Dodge mechanics =====
+        let dodgeInterval = null;
+
+        function startDodging() {
+            btnNo.style.position = 'absolute';
+            dodgeActive = true;
+
+            // Grow Yes button
+            yesSize = 24;
+            btnYes.style.fontSize = yesSize + 'px';
+            btnYes.style.padding = '18px 55px';
+
+            // Shrink No
+            noSize = 13;
+            btnNo.style.fontSize = noSize + 'px';
+            btnNo.style.padding = '8px 20px';
+
+            // Make No dodge on hover/approach
+            btnNo.addEventListener('mouseenter', dodgeNo);
+            btnNo.addEventListener('touchstart', dodgeNo);
+
+            // Also set interval to keep it moving
+            dodgeInterval = setInterval(() => {
+                if (dodgeActive) moveNoRandomly();
+            }, 2000);
+
+            moveNoRandomly();
+        }
+
+        function stopDodging() {
+            dodgeActive = false;
+            btnNo.style.position = 'relative';
+            btnNo.style.left = '';
+            btnNo.style.top = '';
+            btnNo.removeEventListener('mouseenter', dodgeNo);
+            btnNo.removeEventListener('touchstart', dodgeNo);
+            if (dodgeInterval) clearInterval(dodgeInterval);
+        }
+
+        function dodgeNo(e) {
+            if (e) e.preventDefault();
+            if (!dodgeActive) return;
+            moveNoRandomly();
+
+            // Shrink No more each dodge
+            noSize = Math.max(8, noSize - 0.5);
+            btnNo.style.fontSize = noSize + 'px';
+
+            // Grow Yes more
+            yesSize = Math.min(32, yesSize + 1);
+            btnYes.style.fontSize = yesSize + 'px';
+            btnYes.style.padding = `${18 + (yesSize - 24)}px ${55 + (yesSize - 24) * 2}px`;
+        }
+
+        function moveNoRandomly() {
+            const container = btnContainer.getBoundingClientRect();
+            const cardRect = card.getBoundingClientRect();
+
+            // Move within card boundaries
+            const maxX = cardRect.width - 100;
+            const maxY = 120;
+            const x = Math.random() * maxX - maxX / 2;
+            const y = Math.random() * maxY - 30;
+
+            btnNo.style.left = x + 'px';
+            btnNo.style.top = y + 'px';
+            btnNo.style.transition = 'left 0.15s, top 0.15s';
+        }
+
+        function hideNoUnderYes() {
+            stopDodging();
+            btnNo.style.position = 'absolute';
+            btnNo.style.left = '50%';
+            btnNo.style.top = '50%';
+            btnNo.style.transform = 'translate(-50%, -50%)';
+            btnNo.style.fontSize = '8px';
+            btnNo.style.padding = '4px 10px';
+            btnNo.style.opacity = '0.15';
+            btnNo.style.zIndex = '-1';
+            btnNo.style.pointerEvents = 'none';
+
+            // Make Yes huge
+            btnYes.style.fontSize = '26px';
+            btnYes.style.padding = '20px 70px';
+            btnYes.style.zIndex = '10';
+
+            // Wrap the buttons container so Yes is centered on top
+            btnContainer.style.position = 'relative';
+            btnContainer.style.display = 'flex';
+            btnContainer.style.justifyContent = 'center';
+        }
+
+        // ===== Final Celebration =====
+        function showFinal() {
+            document.getElementById('flowScreen').style.display = 'none';
+            const finalScreen = document.getElementById('finalScreen');
+            finalScreen.classList.add('show');
+            launchConfetti();
+            launchMassiveHearts();
+
+            // Change background to celebration mode
+            document.body.style.background = 'linear-gradient(135deg, #fce4ec 0%, #f8bbd0 20%, #f48fb1 40%, #ec407a 60%, #e91e63 80%, #c2185b 100%)';
+        }
+
+        // ===== Confetti =====
+        function launchConfetti() {
+            const container = document.getElementById('confettiContainer');
+            const colors = ['#e91e63', '#f48fb1', '#ff6090', '#ff80ab', '#f50057',
+                '#ff4081', '#c2185b', '#fce4ec', '#ffeb3b', '#ff9800',
+                '#e040fb', '#7c4dff'];
+            const shapes = ['❤️', '💕', '💖', '✨', '🌟', '💗', '💘', '🎀'];
+
+            for (let i = 0; i < 80; i++) {
+                setTimeout(() => {
+                    const piece = document.createElement('div');
+                    piece.className = 'confetti-piece';
+                    piece.style.left = Math.random() * 100 + '%';
+
+                    if (Math.random() > 0.4) {
+                        piece.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+                        piece.style.fontSize = (12 + Math.random() * 20) + 'px';
+                    } else {
+                        piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                        piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                        piece.style.width = (6 + Math.random() * 12) + 'px';
+                        piece.style.height = (6 + Math.random() * 12) + 'px';
+                    }
+
+                    piece.style.animationDuration = (2 + Math.random() * 3) + 's';
+                    piece.style.animationDelay = Math.random() * 0.5 + 's';
+                    container.appendChild(piece);
+
+                    setTimeout(() => piece.remove(), 6000);
+                }, i * 50);
+            }
+
+            // Second wave
+            setTimeout(() => {
+                for (let i = 0; i < 50; i++) {
+                    setTimeout(() => {
+                        const piece = document.createElement('div');
+                        piece.className = 'confetti-piece';
+                        piece.style.left = Math.random() * 100 + '%';
+                        piece.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+                        piece.style.fontSize = (14 + Math.random() * 22) + 'px';
+                        piece.style.animationDuration = (2 + Math.random() * 3) + 's';
+                        container.appendChild(piece);
+                        setTimeout(() => piece.remove(), 6000);
+                    }, i * 80);
+                }
+            }, 2000);
+        }
+
+        function launchMassiveHearts() {
+            const bg = document.getElementById('heartsBg');
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'floating-heart';
+                    heart.textContent = ['💕', '💖', '💗', '❤️', '💘', '🌹', '💝'][Math.floor(Math.random() * 7)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.fontSize = (20 + Math.random() * 35) + 'px';
+                    heart.style.animationDuration = (4 + Math.random() * 5) + 's';
+                    heart.style.opacity = 0.7;
+                    bg.appendChild(heart);
+                    setTimeout(() => heart.remove(), 10000);
+                }, i * 200);
+            }
+        }
+
+        // ===== Background floating hearts =====
+        function createFloatingHearts() {
+            const bg = document.getElementById('heartsBg');
+            const hearts = ['💕', '💖', '💗', '❤️', '💘', '🩷', '🤍', '💝'];
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.fontSize = (14 + Math.random() * 24) + 'px';
+                heart.style.animationDuration = (6 + Math.random() * 8) + 's';
+                heart.style.animationDelay = Math.random() * 8 + 's';
+                bg.appendChild(heart);
+            }
+            // Keep spawning
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.fontSize = (14 + Math.random() * 24) + 'px';
+                heart.style.animationDuration = (6 + Math.random() * 8) + 's';
+                bg.appendChild(heart);
+                setTimeout(() => heart.remove(), 15000);
+            }, 1500);
+        }
+
+        createFloatingHearts();
+    </script>
+</body>
+
+</html>
